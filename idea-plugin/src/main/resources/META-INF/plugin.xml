@@ -1,0 +1,34 @@
+<idea-plugin>
+    <id>com.aitest.plugin.idea</id>
+    <name>AI 测试插件</name>
+    <version>__PLUGIN_VERSION__</version>
+    <vendor>AI 测试</vendor>
+    <description><![CDATA[
+        在 IntelliJ IDEA 中运行 AI 测试分析，并在工具窗口展示接口、数据源和数据库结构。
+    ]]></description>
+
+    <idea-version since-build="243" until-build="243.*"/>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.java</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="AI 测试"
+                    anchor="right"
+                    secondary="true"
+                    factoryClass="com.aitest.plugin.idea.AiTestToolWindowFactory"
+                    icon="/icons/ai-test-toolwindow.svg"/>
+        <postStartupActivity implementation="com.aitest.plugin.idea.ServiceStatusStartupActivity"/>
+        <codeInsight.lineMarkerProvider language="JAVA"
+                                        implementationClass="com.aitest.plugin.idea.EndpointGutterLineMarkerProvider"/>
+    </extensions>
+
+    <actions>
+        <action id="com.aitest.plugin.idea.OpenAiTestToolWindowAction"
+                class="com.aitest.plugin.idea.OpenAiTestToolWindowAction"
+                text="打开 AI 测试窗口"
+                description="打开 AI 测试工具窗口">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
